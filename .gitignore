@@ -1,0 +1,42 @@
+# Gradle / build outputs
+.gradle/
+.kotlin/
+build/
+**/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.aar
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local SDK / machine configuration
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db
+
+# Secrets, signing keys and credentials (NEVER commit these)
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+.env
+.env.*
+google-services.json
+google-services*.json
+*.log

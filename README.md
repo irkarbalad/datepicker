@@ -10,6 +10,7 @@
 ## ✨ امکانات
 
 - **دیالوگ انتخاب تاریخ شمسی** (`JalaliDatePickerDialog`) با هدر گرادیانی، ناوبری ماه، شبکه شنبه‌تا‌جمعه، هایلایت امروز و جمعه‌ها.
+- **انتخاب مستقیم ماه و سال**: با لمس نام ماه یا سال در نوار بالای تقویم، نمای انتخاب ماه (۱۲ ماه) یا سال (صفحه‌بندی ۲۰ ساله از ۱۲۵۰) باز می‌شود؛ پس از انتخاب سال، ماه و سپس روز را انتخاب کنید.
 - **فیلد آماده استفاده** (`JalaliDatePickerField`) که با یک لمس دیالوگ را باز می‌کند و تاریخ انتخابی را برمی‌گرداند.
 - **فیلد مستقل** (`JalaliDateField`) برای زمانی که خودتان می‌خواهید دیالوگ را مدیریت کنید.
 - **راست‌به‌چپ تضمینی**: دیالوگ و فیلد همیشه RTL رندر می‌شوند، حتی اگر برنامه میزبان LTR باشد.
@@ -25,12 +26,12 @@
 
 ### ۱) استفاده از فایل AAR منتشرشده (ساده‌ترین راه)
 
-از بخش [Releases](https://github.com/irkarbalad/datepicker/releases) فایل `datepicker-v1.0.0.aar` را دانلود و در پوشه `app/libs/` پروژه خود قرار دهید:
+از بخش [Releases](https://github.com/irkarbalad/datepicker/releases) فایل `datepicker-v1.1.0.aar` را دانلود و در پوشه `app/libs/` پروژه خود قرار دهید:
 
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation(files("libs/datepicker-v1.0.0.aar"))
+    implementation(files("libs/datepicker-v1.1.0.aar"))
 
     // کتابخانه به Compose نیاز دارد؛ اگر از قبل ندارید:
     implementation(platform("androidx.compose:compose-bom:2024.12.01"))
@@ -41,7 +42,7 @@ dependencies {
 }
 ```
 
-> فایل `datepicker-v1.0.0-sources.jar` هم برای مطالعه سورس در Releases موجود است.
+> فایل `datepicker-v1.1.0-sources.jar` هم برای مطالعه سورس در Releases موجود است.
 
 ### ۲) انتشار در Maven محلی
 
@@ -58,7 +59,7 @@ cd datepicker
 
 // app/build.gradle.kts
 dependencies {
-    implementation("ir.irdvlpr:datepicker:1.0.0")
+    implementation("ir.irdvlpr:datepicker:1.1.0")
 }
 ```
 
@@ -89,6 +90,8 @@ JalaliDatePickerField(
 
 Text("سررسید: ${dueDate.formatPersian()}") // مثلاً: ۷ دی ۱۴۰۵
 ```
+
+داخل دیالوگ بازشده، کاربر می‌تواند با لمس نام ماه یا سال، مستقیماً ماه/سال دلخواه را انتخاب کند؛ نیازی به تغییر کد نیست و همین فیلد از قابلیت جدید استفاده می‌کند.
 
 ### استفاده مستقیم از دیالوگ
 
@@ -161,6 +164,7 @@ PersianDigits.toPersian("1405/10/07")           // "۱۴۰۵/۱۰/۰۷"
 | آیکون هدر | دایره ۴۴dp با پس‌زمینه سفید ۱۶٪ و آیکون `CalendarMonth` ۲۴dp سفید |
 | متن هدر | عنوان `labelMedium` سفید ۷۸٪، تاریخ `titleLarge` بولد سفید، نام روز هفته `bodySmall` سفید ۷۸٪ |
 | ناوبری ماه | دکمه‌های قبلی/بعدی (آیکون‌های AutoMirrored)، برچسب قرص‌شکل با پس‌زمینه `primaryContainer` ۶۵٪ و پدینگ ۱۸×۷dp |
+| انتخاب مستقیم ماه/سال | دو بخش کلیک‌پذیر ماه و سال در همان قرص؛ انتخاب ماه با شبکه ۴×۳ (ارتفاع ۴۸dp) و انتخاب سال با شبکه ۴×۵ در صفحه‌بندی ۲۰ ساله (ارتفاع ۴۶dp)؛ خانه انتخاب‌شده با رنگ اصلی و خانه‌های عادی با `monthLabelContainer` ۴۵٪ |
 | سرستون روزها | حروف «ش ی د س چ پ ج» با `labelMedium`؛ جمعه با رنگ خطا/تعطیل |
 | خانه روزها | ارتفاع ردیف ۴۴dp، دایره ۳۸dp، انتخاب‌شده با رنگ اصلی پر، امروز با حلقه ۱.۵dp (وقتی انتخاب نشده)، جمعه‌ها با رنگ تعطیل |
 | دکمه‌ها | «امروز» و «انصراف» متنی با رنگ اصلی؛ «تایید» با گوشه ۱۲dp و رنگ اصلی |
@@ -251,10 +255,12 @@ PersianDigits.toPersian("1405/10/07")           // "۱۴۰۵/۱۰/۰۷"
 - `toEpochMillis(hour, minute)` زمان محلی دستگاه را با `GregorianCalendar` می‌سازد و `fromEpochMillis` مسیر برگشت است.
 
 ### رفتار دیالوگ
-- با باز شدن، روز/ماه/سال از `initialDate` مقداردهی می‌شوند (`rememberSaveable` برای حفظ وضعیت در چرخش صفحه).
-- با جابه‌جایی ماه، اگر روز انتخاب‌شده در ماه جدید وجود نداشته باشد به آخرین روز آن ماه محدود می‌شود (مثلاً ۳۱ فروردین → ۳۰ اردیبهشت هنگام رفتن به ماه بعد).
+- با باز شدن، روز/ماه/سال از `initialDate` مقداردهی می‌شوند (`rememberSaveable` برای حفظ وضعیت در چرخش صفحه) و نمای فعال روی انتخاب روز است.
+- با لمس برچسب ماه، نمای انتخاب ماه (۱۲ ماه) و با لمس برچسب سال، نمای انتخاب سال (صفحه‌بندی ۲۰ ساله از سال ۱۲۵۰) باز می‌شود. پس از انتخاب سال، نمای انتخاب ماه و پس از انتخاب ماه، نمای روزها نمایش داده می‌شود.
+- دکمه‌های قبلی/بعدی در نمای روز ماه را عوض می‌کنند، در نمای ماه سال را جلو/عقب می‌برند و در نمای سال، صفحه سال‌ها را جابه‌جا می‌کنند. دکمه تایید فقط در نمای روز فعال است.
+- با جابه‌جایی ماه/سال، اگر روز انتخاب‌شده در ماه جدید وجود نداشته باشد به آخرین روز آن ماه محدود می‌شود (مثلاً ۳۱ فروردین → ۳۰ اردیبهشت هنگام رفتن به ماه بعد).
 - ستون‌بندی شبکه بر اساس `weekdayIndex` روز اول ماه است؛ خانه‌های خالی قبل از روز اول با `Spacer` هم‌اندازه پر می‌شوند.
-- دکمه «امروز» انتخاب را به تاریخ جاری دستگاه برمی‌گرداند (بدون بستن دیالوگ)؛ «تایید» تاریخ انتخاب‌شده را برمی‌گرداند و «انصراف»/لمس بیرون/دکمه بازگشت دیالوگ را می‌بندد.
+- دکمه «امروز» انتخاب را به تاریخ جاری دستگاه برمی‌گرداند و به نمای روز برمی‌گردد (بدون بستن دیالوگ)؛ «تایید» تاریخ انتخاب‌شده را برمی‌گرداند و «انصراف»/لمس بیرون/دکمه بازگشت دیالوگ را می‌بندد.
 - دیالوگ و فیلد داخل `CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl)` قرار می‌گیرند، پس مستقل از جهت چیدمان برنامه میزبان درست نمایش داده می‌شوند.
 - `JalaliDatePickerField` باز/بسته بودن دیالوگ را با `rememberSaveable` نگه می‌دارد و پس از انتخاب، دیالوگ را می‌بندد و `onDateSelected` را صدا می‌زند.
 
@@ -265,7 +271,7 @@ PersianDigits.toPersian("1405/10/07")           // "۱۴۰۵/۱۰/۰۷"
 | `JalaliDate(year, month, day)` | مدل تاریخ شمسی؛ `monthName`، `isValid()`، `format()`، `formatPersian()`، `formatShortPersian()`، `toEpochMillis()`، `toLocalDate()`، `parse()` |
 | `JalaliCalendar` | ابزار تقویم: `now()`، `fromEpochMillis()`، `jalaliToEpochMillis()`، `gregorianToJalali()`، `jalaliToGregorian()`، `isLeapJalaliYear()`، `getDaysInJalaliMonth()`، `addDays()`، `addMonths()`، `daysBetween()`، `weekdayIndex()`، `formatLong()`، `formatShort()`، `formatTime()`، `relativeDayLabel()` |
 | `PersianDigits` | `toPersian(String/Long)`، `toEnglish()`، `digitsOnly()` |
-| `JalaliDatePickerDialog(...)` | دیالوگ انتخاب تاریخ با پارامترهای `initialDate`، `title`، `onDismissRequest`، `onDateSelected`، `colors`، `todayLabel`، `cancelLabel`، `confirmLabel` |
+| `JalaliDatePickerDialog(...)` | دیالوگ انتخاب تاریخ با پارامترهای `initialDate`، `title`، `onDismissRequest`، `onDateSelected`، `colors`، `todayLabel`، `cancelLabel`، `confirmLabel`؛ شامل انتخاب مستقیم ماه/سال با لمس برچسب آن‌ها |
 | `JalaliDateField(...)` | فیلد فقط‌خواندنی و کاملاً قابل لمس با `date`، `onClick`، `label`، `enabled`، `isError`، `supportingText`، `colors` |
 | `JalaliDatePickerField(...)` | فیلد + دیالوگ یکپارچه با `date`، `onDateSelected`، `label`، `title`، `fieldColors`، `dialogColors` |
 | `JalaliDatePickerDefaults` | `colors(darkTheme)`، `lightColors`، `darkColors` |

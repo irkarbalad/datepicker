@@ -166,7 +166,7 @@ private fun DemoScreen() {
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = "کافی است JalaliDatePickerField را در فرم خود قرار دهید؛ باز شدن دیالوگ و مدیریت وضعیت به‌صورت خودکار انجام می‌شود.",
+                text = "کافی است JalaliDatePickerField را در فرم خود قرار دهید؛ باز شدن دیالوگ و مدیریت وضعیت به‌صورت خودکار انجام می‌شود. داخل دیالوگ با لمس ماه یا سال می‌توانید مستقیم آن‌ها را انتخاب کنید.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -193,7 +193,7 @@ private fun DemoScreen() {
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "می‌توانید دیالوگ را مستقل باز کنید و با JalaliDatePickerDefaults.colors().copy(...) رنگ‌های آن را تغییر دهید.",
+                        text = "می‌توانید دیالوگ را مستقل باز کنید، با لمس ماه/سال مستقیم آن‌ها را انتخاب کنید و با JalaliDatePickerDefaults.colors().copy(...) رنگ‌های آن را تغییر دهید.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
